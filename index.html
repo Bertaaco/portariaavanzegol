@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portaria Avanze</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6fa686, #236035, #6f9e85);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 15px rgb(253, 253, 253);
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #45d07a;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00b34b;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Sistema de Portaria - Avanze Gol🐷💚🏆</h1>
+
+        <input type="text" id="nome" placeholder="Digite seu nome">
+        <input type="number" id="hora" placeholder="Hora atual (0 - 23)">
+
+        <button onclick="verificarAcesso()">Verifique seu Acesso</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        const autorizados = [
+            { nome: "caio", inicio: 8, fim: 18 },
+            { nome: "dronha", inicio: 7, fim: 22 },
+            { nome: "vitor", inicio: 9, fim: 17 },
+            { nome: "enzo avanze", inicio: 6, fim: 14 },
+            { nome: "bertaco", inicio: 8, fim: 22 },
+            { nome: "kadooka", inicio: 4, fim: 19 },
+            { nome: "nicolas", inicio: 2, fim: 21 }
+        ];
+
+        function verificarAcesso() {
+            let nomeUsuario = document.getElementById("nome").value.trim().toLowerCase();
+            let horaAtual = Number(document.getElementById("hora").value);
+            let resultado = document.getElementById("resultado");
+
+            if (nomeUsuario === "" || isNaN(horaAtual) || horaAtual < 0 || horaAtual > 23) {
+                resultado.innerText = "Preencha todos os campos corretamente.";
+                resultado.style.color = "orange";
+                return;
+            }
+
+            let usuario = autorizados.find(u => u.nome === nomeUsuario);
+
+            if (!usuario) {
+                resultado.innerText = "Acesso Negado: Usuário não cadastrado.";
+                resultado.style.color = "red";
+                return;
+            }
+
+            if (horaAtual >= usuario.inicio && horaAtual <= usuario.fim) {
+                resultado.innerText = "Acesso Permitido. Bem-vindo, " + nomeUsuario + "!";
+                resultado.style.color = "green";
+            } else {
+                resultado.innerText = "Acesso Negado: Fora do horário permitido.";
+                resultado.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
